@@ -1,7 +1,16 @@
+using Microsoft.EntityFrameworkCore;
+using TurisGO.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<TurisGoDbContext>(options =>
+    options.UseMySql(
+        builder.Configuration.GetConnectionString("ConexionMySQL"),
+        ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("ConexionMySQL"))
+    )
+);
 
 var app = builder.Build();
 
