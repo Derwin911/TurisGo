@@ -1,0 +1,51 @@
+﻿@model TurisGO.Models.Destino
+
+@{
+    ViewData["Title"] = "Eliminar Destino";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-danger">
+        <div class="card-header bg-danger text-white">
+            <h3>🗑️ Eliminar Destino</h3>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-warning">
+                <h5>¿Está seguro de eliminar este destino?</h5>
+            </div>
+            <table class="table table-bordered">
+                <tr>
+                    <th>Nombre</th>
+                    <td>@Model.Nombre</td>
+                </tr>
+
+                <tr>
+                    <th>Provincia</th>
+                    <td>@Model.Provincia</td>
+                </tr>
+
+                <tr>
+                    <th>Descripción</th>
+                    <td>@Model.Descripcion</td>
+                </tr>
+
+                <tr>
+                    <th>Precio Base</th>
+                    <td>₡ @Model.PrecioBase</td>
+                </tr>
+
+            </table>
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="IdDestino" />
+                <button type="submit" class="btn btn-danger">
+                    🗑️ Eliminar
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    ← Cancelar
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

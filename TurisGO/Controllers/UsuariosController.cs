@@ -48,7 +48,7 @@ namespace TurisGO.Controllers
         // GET: Usuarios/Create
         public IActionResult Create()
         {
-            ViewData["IdRol"] = new SelectList(_context.Roles, "IdRol", "IdRol");
+            ViewData["IdRol"] = new SelectList(_context.Roles, "IdRol", "Nombre");
             return View();
         }
 
@@ -59,14 +59,17 @@ namespace TurisGO.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("IdUsuario,Nombre,Apellido,Cedula,Telefono,Correo,Password,Activo,IdRol")] Usuario usuario)
         {
-            if (ModelState.IsValid)
+            try
             {
                 _context.Add(usuario);
                 await _context.SaveChangesAsync();
+
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdRol"] = new SelectList(_context.Roles, "IdRol", "IdRol", usuario.IdRol);
-            return View(usuario);
+            catch (Exception ex)
+            {
+                return Content(ex.InnerException?.Message ?? ex.Message);
+            }
         }
 
         // GET: Usuarios/Edit/5
@@ -82,7 +85,7 @@ namespace TurisGO.Controllers
             {
                 return NotFound();
             }
-            ViewData["IdRol"] = new SelectList(_context.Roles, "IdRol", "IdRol", usuario.IdRol);
+            ViewData["IdRol"] = new SelectList(_context.Roles, "IdRol", "Nombre", usuario.IdRol);
             return View(usuario);
         }
 
@@ -98,7 +101,7 @@ namespace TurisGO.Controllers
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            if (true)
             {
                 try
                 {
@@ -118,7 +121,7 @@ namespace TurisGO.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdRol"] = new SelectList(_context.Roles, "IdRol", "IdRol", usuario.IdRol);
+            ViewData["IdRol"] = new SelectList(_context.Roles, "IdRol", "Nombre", usuario.IdRol);
             return View(usuario);
         }
 

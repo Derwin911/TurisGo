@@ -1,65 +1,74 @@
 ﻿@model IEnumerable<TurisGO.Models.Vehiculo>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Gestión de Vehículos";
 }
 
-<h1>Index</h1>
+<div class="container mt-4">
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Placa)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Marca)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Modelo)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Año)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Capacidad)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Estado)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Placa)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Marca)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Modelo)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Año)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Capacidad)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Estado)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.IdVehiculo">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.IdVehiculo">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.IdVehiculo">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🚐 Gestión de Vehículos</h2>
+
+        <a asp-action="Create" class="btn btn-success">
+            + Nuevo Vehículo
+        </a>
+    </div>
+
+    <table class="table table-striped table-hover table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Placa</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Capacidad</th>
+                <th>Estado</th>
+                <th width="220">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.Placa</td>
+
+                    <td>@item.Marca</td>
+
+                    <td>@item.Modelo</td>
+
+                    <td>@item.Capacidad</td>
+
+                    <td>@item.Estado</td>
+
+                    <td>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.IdVehiculo"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <a asp-action="Details"
+                           asp-route-id="@item.IdVehiculo"
+                           class="btn btn-info btn-sm text-white">
+                            Detalles
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.IdVehiculo"
+                           class="btn btn-danger btn-sm">
+                            Eliminar
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

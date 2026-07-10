@@ -1,8 +1,38 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "TurisGo";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-5">
+    <div class="text-center">
+        <h1 class="display-4 fw-bold">
+            🚐 TurisGo
+        </h1>
+        <p class="lead">
+            Sistema de Gestión de Transporte Turístico
+        </p>
+        <hr />
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <a asp-controller="Usuarios"
+                   asp-action="Index"
+                   class="btn btn-primary w-100 p-3">
+                    👥 Gestión de Usuarios
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a asp-controller="Vehiculos"
+                   asp-action="Index"
+                   class="btn btn-success w-100 p-3">
+                    🚐 Gestión de Vehículos
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a asp-controller="Destinos"
+                   asp-action="Index"
+                   class="btn btn-warning w-100 p-3">
+                    📍 Gestión de Destinos
+                </a>
+            </div>
+        </div>
+    </div>
 </div>

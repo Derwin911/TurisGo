@@ -1,0 +1,46 @@
+﻿@model TurisGO.Models.Destino
+
+@{
+    ViewData["Title"] = "Detalles del Destino";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h3>📍 Información del Destino</h3>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tr>
+                    <th>Nombre</th>
+                    <td>@Model.Nombre</td>
+                </tr>
+
+                <tr>
+                    <th>Provincia</th>
+                    <td>@Model.Provincia</td>
+                </tr>
+
+                <tr>
+                    <th>Descripción</th>
+                    <td>@Model.Descripcion</td>
+                </tr>
+
+                <tr>
+                    <th>Precio Base</th>
+                    <td>₡ @Model.PrecioBase</td>
+                </tr>
+
+            </table>
+            <a asp-action="Edit"
+               asp-route-id="@Model.IdDestino"
+               class="btn btn-warning">
+                ✏️ Editar
+            </a>
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                ← Volver
+            </a>
+        </div>
+    </div>
+</div>
