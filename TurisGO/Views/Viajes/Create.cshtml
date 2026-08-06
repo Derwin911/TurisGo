@@ -1,0 +1,125 @@
+﻿@model TurisGO.Models.Viaje
+
+@{
+    ViewData["Title"] = "Nuevo Viaje";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h3>🚌 Registrar Nuevo Viaje</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Create">
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Reservación</label>
+
+                        <select asp-for="IdReservacion"
+                                class="form-select"
+                                asp-items="ViewBag.IdReservacion">
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Vehículo</label>
+
+                        <select asp-for="IdVehiculo"
+                                class="form-select"
+                                asp-items="ViewBag.IdVehiculo">
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Chofer</label>
+
+                        <select asp-for="IdChofer"
+                                class="form-select"
+                                asp-items="ViewBag.IdChofer">
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="FechaSalida" class="form-label"></label>
+
+                        <input asp-for="FechaSalida"
+                               type="datetime-local"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="FechaLlegada" class="form-label"></label>
+
+                        <input asp-for="FechaLlegada"
+                               type="datetime-local"
+                               class="form-control" />
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Estado</label>
+
+                        <select asp-for="Estado" class="form-select">
+
+                            <option>Programado</option>
+                            <option>En Curso</option>
+                            <option>Finalizado</option>
+                            <option>Cancelado</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    <i class="bi bi-save"></i>
+
+                    Guardar Viaje
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+
+                    ← Volver
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

@@ -1,0 +1,161 @@
+﻿@model IEnumerable<TurisGO.Models.Viaje>
+
+@{
+    ViewData["Title"] = "Viajes";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>🚌 Gestión de Viajes</h2>
+
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i>
+            Nuevo Viaje
+        </a>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <table class="table table-hover table-striped align-middle">
+
+                <thead class="table-primary">
+
+                    <tr>
+
+                        <th>Reservación</th>
+
+                        <th>Vehículo</th>
+
+                        <th>Chofer</th>
+
+                        <th>Salida</th>
+
+                        <th>Llegada</th>
+
+                        <th>Estado</th>
+
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+
+                        <tr>
+
+                            <td>
+                                #@item.IdReservacion
+                            </td>
+
+                            <td>
+                                @item.IdVehiculoNavigation.Placa
+                            </td>
+
+                            <td>
+                                @item.IdChoferNavigation.Nombre
+                                @item.IdChoferNavigation.Apellido
+                            </td>
+
+                            <td>
+                                @item.FechaSalida.ToString("dd/MM/yyyy HH:mm")
+                            </td>
+
+                            <td>
+
+                                @(item.FechaLlegada.HasValue
+                                    ? item.FechaLlegada.Value.ToString("dd/MM/yyyy HH:mm")
+                                    : "Pendiente")
+
+                            </td>
+
+                            <td>
+
+                                @switch (item.Estado)
+                                {
+
+                                    case "Programado":
+
+                                        <span class="badge bg-primary">
+                                            Programado
+                                        </span>
+
+                                        break;
+
+                                    case "En Curso":
+
+                                        <span class="badge bg-warning text-dark">
+                                            En Curso
+                                        </span>
+
+                                        break;
+
+                                    case "Finalizado":
+
+                                        <span class="badge bg-success">
+                                            Finalizado
+                                        </span>
+
+                                        break;
+
+                                    case "Cancelado":
+
+                                        <span class="badge bg-danger">
+                                            Cancelado
+                                        </span>
+
+                                        break;
+
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.IdViaje"
+                                   class="btn btn-warning btn-sm">
+
+                                    <i class="bi bi-pencil-square"></i>
+
+                                </a>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.IdViaje"
+                                   class="btn btn-info btn-sm text-white">
+
+                                    <i class="bi bi-eye-fill"></i>
+
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.IdViaje"
+                                   class="btn btn-danger btn-sm">
+
+                                    <i class="bi bi-trash-fill"></i>
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

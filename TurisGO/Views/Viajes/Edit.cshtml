@@ -1,0 +1,137 @@
+﻿@model TurisGO.Models.Viaje
+
+@{
+    ViewData["Title"] = "Editar Viaje";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning text-dark">
+            <h3>🚌 Editar Viaje</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Edit" method="post">
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <input type="hidden" asp-for="IdViaje" />
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Reservación</label>
+
+                        <select asp-for="IdReservacion"
+                                class="form-select"
+                                asp-items="ViewBag.IdReservacion">
+                        </select>
+
+                        <span asp-validation-for="IdReservacion" class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Vehículo</label>
+
+                        <select asp-for="IdVehiculo"
+                                class="form-select"
+                                asp-items="ViewBag.IdVehiculo">
+                        </select>
+
+                        <span asp-validation-for="IdVehiculo" class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Chofer</label>
+
+                        <select asp-for="IdChofer"
+                                class="form-select"
+                                asp-items="ViewBag.IdChofer">
+                        </select>
+
+                        <span asp-validation-for="IdChofer" class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="FechaSalida" class="form-label"></label>
+
+                        <input asp-for="FechaSalida"
+                               type="datetime-local"
+                               class="form-control" />
+
+                        <span asp-validation-for="FechaSalida" class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label asp-for="FechaLlegada" class="form-label"></label>
+
+                        <input asp-for="FechaLlegada"
+                               type="datetime-local"
+                               class="form-control" />
+
+                        <span asp-validation-for="FechaLlegada" class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Estado</label>
+
+                        <select asp-for="Estado" class="form-select">
+
+                            <option>Programado</option>
+                            <option>En Curso</option>
+                            <option>Finalizado</option>
+                            <option>Cancelado</option>
+
+                        </select>
+
+                        <span asp-validation-for="Estado" class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <button type="submit" class="btn btn-warning">
+
+                    <i class="bi bi-save"></i>
+
+                    Guardar Cambios
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+
+                    ← Cancelar
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

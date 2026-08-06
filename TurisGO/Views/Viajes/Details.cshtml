@@ -1,0 +1,102 @@
+﻿@model TurisGO.Models.Viaje
+
+@{
+    ViewData["Title"] = "Detalles del Viaje";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-info text-white">
+            <h3>🚌 Detalles del Viaje</h3>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>Reservación</th>
+                    <td>#@Model.IdReservacion</td>
+                </tr>
+
+                <tr>
+                    <th>Vehículo</th>
+                    <td>@Model.IdVehiculoNavigation.Placa</td>
+                </tr>
+
+                <tr>
+                    <th>Chofer</th>
+                    <td>@Model.IdChoferNavigation.Nombre @Model.IdChoferNavigation.Apellido</td>
+                </tr>
+
+                <tr>
+                    <th>Fecha de Salida</th>
+                    <td>@Model.FechaSalida.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+
+                <tr>
+                    <th>Fecha de Llegada</th>
+
+                    <td>
+                        @(Model.FechaLlegada.HasValue
+                            ? Model.FechaLlegada.Value.ToString("dd/MM/yyyy HH:mm")
+                            : "Pendiente")
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Estado</th>
+
+                    <td>
+
+                        @switch (Model.Estado)
+                        {
+                            case "Programado":
+                                <span class="badge bg-primary">Programado</span>
+                                break;
+
+                            case "En Curso":
+                                <span class="badge bg-warning text-dark">En Curso</span>
+                                break;
+
+                            case "Finalizado":
+                                <span class="badge bg-success">Finalizado</span>
+                                break;
+
+                            case "Cancelado":
+                                <span class="badge bg-danger">Cancelado</span>
+                                break;
+                        }
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.IdViaje"
+               class="btn btn-warning">
+
+                <i class="bi bi-pencil-square"></i>
+
+                Editar
+
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+
+                ← Volver
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,38 +1,85 @@
-﻿@{
-    ViewData["Title"] = "TurisGo";
+﻿@model TurisGO.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="container mt-5">
-    <div class="text-center">
-        <h1 class="display-4 fw-bold">
-            🚐 TurisGo
-        </h1>
-        <p class="lead">
+<div class="container mt-4">
+    <h2 class="mb-4">
+        🚐 Dashboard TurisGo
+    </h2>
+    <div class="alert alert-primary">
+        <h4>
+            Bienvenido,
+            <strong>@User.Identity?.Name</strong>
+        </h4>
+        <p>
             Sistema de Gestión de Transporte Turístico
         </p>
-        <hr />
-        <div class="row mt-5">
-            <div class="col-md-4">
-                <a asp-controller="Usuarios"
-                   asp-action="Index"
-                   class="btn btn-primary w-100 p-3">
-                    👥 Gestión de Usuarios
-                </a>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5>👥 Usuarios</h5>
+                    <h2>@Model.TotalUsuarios</h2>
+                </div>
             </div>
-            <div class="col-md-4">
-                <a asp-controller="Vehiculos"
-                   asp-action="Index"
-                   class="btn btn-success w-100 p-3">
-                    🚐 Gestión de Vehículos
-                </a>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5>🚐 Vehículos</h5>
+                    <h2>@Model.TotalVehiculos</h2>
+                </div>
             </div>
-            <div class="col-md-4">
-                <a asp-controller="Destinos"
-                   asp-action="Index"
-                   class="btn btn-warning w-100 p-3">
-                    📍 Gestión de Destinos
-                </a>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-body">
+                    <h5>📍 Destinos</h5>
+                    <h2>@Model.TotalDestinos</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5>📅 Reservaciones</h5>
+                    <h2>@Model.TotalReservaciones</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-dark mb-3">
+                <div class="card-body">
+                    <h5>🚌 Viajes</h5>
+                    <h2>@Model.TotalViajes</h2>
+                </div>
             </div>
         </div>
     </div>
+    <hr />
+    <h4>Accesos rápidos</h4>
+    <div class="d-flex gap-3 flex-wrap">
+        <a asp-controller="Usuarios"
+           asp-action="Index"
+           class="btn btn-primary">
+            👥 Usuarios
+        </a>
+
+        <a asp-controller="Vehiculos"
+           asp-action="Index"
+           class="btn btn-success">
+            🚐 Vehículos
+        </a>
+
+        <a asp-controller="Destinos"
+           asp-action="Index"
+           class="btn btn-danger">
+
+            📍 Destinos
+        </a>
+    </div>
+
 </div>

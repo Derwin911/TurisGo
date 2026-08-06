@@ -4,11 +4,11 @@ namespace TurisGO.ViewModels
 {
     public class LoginViewModel
     {
-        [Required(ErrorMessage = "Ingrese su correo")]
+        [Required(ErrorMessage = "El correo es obligatorio")]
         [EmailAddress]
         public string Correo { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Ingrese su contraseña")]
+        [Required(ErrorMessage = "La contraseña es obligatoria")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
     }
