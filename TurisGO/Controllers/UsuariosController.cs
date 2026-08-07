@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using TurisGO.Data;
 using TurisGO.Models;
+using TurisGO.Helpers;
 
 
 namespace TurisGO.Controllers
@@ -85,7 +86,8 @@ namespace TurisGO.Controllers
 
                 await _context.SaveChangesAsync();
 
-                await CrearNotificacion(
+                await NotificacionHelper.CrearNotificacion(
+                    _context,
                     usuario.IdUsuario,
                     "Su cuenta ha sido creada correctamente.");
 
@@ -217,20 +219,6 @@ namespace TurisGO.Controllers
         private bool UsuarioExists(int id)
         {
             return _context.Usuarios.Any(e => e.IdUsuario == id);
-        }
-        private async Task CrearNotificacion(int idUsuario, string mensaje)
-        {
-            var notificacion = new Notificacione
-            {
-                IdUsuario = idUsuario,
-                Mensaje = mensaje,
-                Fecha = DateTime.Now,
-                Leida = false
-            };
-
-            _context.Notificaciones.Add(notificacion);
-
-            await _context.SaveChangesAsync();
         }
     }
 }

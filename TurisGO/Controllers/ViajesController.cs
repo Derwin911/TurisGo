@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using TurisGO.Data;
 using TurisGO.Models;
 using Microsoft.AspNetCore.Authorization;
+using TurisGO.Helpers;
 
 namespace TurisGO.Controllers
 {
@@ -161,7 +162,7 @@ namespace TurisGO.Controllers
 
                     if (vehiculo != null)
                     {
-                        vehiculo.Estado = "Reservado";
+                        vehiculo.Estado = "Ocupado";
                     }
 
                     if (reservacion != null)
@@ -170,7 +171,24 @@ namespace TurisGO.Controllers
                     }
 
                     await _context.SaveChangesAsync();
+
+                    // Notificar al cliente que su reservación fue confirmada
+                    if (reservacion != null)
+                    {
+                        await NotificacionHelper.CrearNotificacion(
+                            _context,
+                            reservacion.IdCliente,
+                            "Su reservación ha sido confirmada.");
+                    }
+
+                    // Notificar al chofer que tiene un nuevo viaje
+                    await NotificacionHelper.CrearNotificacion(
+                        _context,
+                        viaje.IdChofer,
+                        "Se le ha asignado un nuevo viaje.");
+
                     TempData["Success"] = "Viaje creado correctamente.";
+
                     return RedirectToAction(nameof(Index));
                 }
             }

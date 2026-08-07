@@ -28,7 +28,24 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="menu">
-                <<ul class="navbar-nav ms-auto">
+                @using System.Security.Claims
+                @inject TurisGO.Data.TurisGoDbContext _context
+
+                @{
+                    int cantidadNotificaciones = 0;
+
+                    if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        var idUsuario = User.FindFirst("IdUsuario")?.Value;
+
+                        if (!string.IsNullOrEmpty(idUsuario))
+                        {
+                            cantidadNotificaciones = _context.Notificaciones
+                            .Count(n => n.IdUsuario == int.Parse(idUsuario) && n.Leida == false);
+                        }
+                    }
+                }
+                <ul class="navbar-nav ms-auto">
 
                     <li class="nav-item">
                         <a class="nav-link"
@@ -120,6 +137,22 @@
                             </a>
                         </li>
                     }
+                    <li class="nav-item">
+                        <a class="nav-link position-relative"
+                           asp-controller="Notificaciones"
+                           asp-action="Index">
+
+                            <i class="bi bi-bell-fill"></i>
+
+                            @if (cantidadNotificaciones > 0)
+                            {
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    @cantidadNotificaciones
+                                </span>
+                            }
+
+                        </a>
+                    </li>
 
                     <li class="nav-item">
                         <a class="nav-link"

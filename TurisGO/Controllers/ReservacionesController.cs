@@ -8,6 +8,10 @@ using Microsoft.EntityFrameworkCore;
 using TurisGO.Data;
 using TurisGO.Models;
 using Microsoft.AspNetCore.Authorization;
+using TurisGO.Helpers;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
 
 namespace TurisGO.Controllers
 {
@@ -113,6 +117,10 @@ namespace TurisGO.Controllers
                 _context.Reservaciones.Add(reservacione);
 
                 await _context.SaveChangesAsync();
+                await NotificacionHelper.CrearNotificacion(
+                    _context,
+                    reservacione.IdCliente,
+                    "Su reservación fue registrada correctamente.");
 
                 TempData["Success"] = "Reservación creada correctamente.";
 
@@ -350,6 +358,93 @@ namespace TurisGO.Controllers
             TempData["Success"] = "Reservación eliminada correctamente.";
 
             return RedirectToAction(nameof(Index));
+        }
+        public async Task<IActionResult> DescargarPdf(int id)
+        {
+            var reservacion = await _context.Reservaciones
+                .Include(r => r.IdClienteNavigation)
+                .Include(r => r.IdDestinoNavigation)
+                .Include(r => r.Viajes)
+                    .ThenInclude(v => v.IdChoferNavigation)
+                .Include(r => r.Viajes)
+                    .ThenInclude(v => v.IdVehiculoNavigation)
+                .FirstOrDefaultAsync(r => r.IdReservacion == id);
+
+            if (reservacion == null)
+            {
+                return NotFound();
+            }
+
+            var pdf = Document.Create(container =>
+            {
+                container.Page(page =>
+                {
+                    page.Margin(30);
+
+                    page.Header()
+                        .Text("🚐 TURISGO")
+                        .FontSize(24)
+                        .Bold()
+                        .FontColor(Colors.Blue.Darken2);
+
+                    page.Content().Column(col =>
+                    {
+                        col.Spacing(10);
+
+                        col.Item().Text($"Reservación Nº {reservacion.IdReservacion}")
+                            .Bold()
+                            .FontSize(18);
+
+                        col.Item().Text($"Cliente: {reservacion.IdClienteNavigation.Nombre} {reservacion.IdClienteNavigation.Apellido}");
+
+                        col.Item().Text($"Destino: {reservacion.IdDestinoNavigation.Nombre}");
+
+                        col.Item().Text($"Fecha de Reserva: {reservacion.FechaReserva:dd/MM/yyyy}");
+
+                        col.Item().Text($"Fecha del Viaje: {reservacion.FechaViaje:dd/MM/yyyy}");
+
+                        col.Item().Text($"Cantidad de Pasajeros: {reservacion.CantidadPasajeros}");
+
+                        col.Item().Text($"Estado: {reservacion.Estado}");
+
+                        if (!string.IsNullOrWhiteSpace(reservacion.Observaciones))
+                        {
+                            col.Item().Text($"Observaciones: {reservacion.Observaciones}");
+                        }
+
+                        if (reservacion.Viajes.Any())
+                        {
+                            var viaje = reservacion.Viajes.First();
+
+                            col.Item().PaddingTop(20);
+
+                            col.Item().Text("Información del Viaje")
+                                .Bold()
+                                .FontSize(16);
+
+                            col.Item().Text($"Chofer: {viaje.IdChoferNavigation.Nombre} {viaje.IdChoferNavigation.Apellido}");
+
+                            col.Item().Text($"Vehículo: {viaje.IdVehiculoNavigation.Marca} {viaje.IdVehiculoNavigation.Modelo}");
+
+                            col.Item().Text($"Placa: {viaje.IdVehiculoNavigation.Placa}");
+
+                            col.Item().Text($"Salida: {viaje.FechaSalida:dd/MM/yyyy HH:mm}");
+
+                            if (viaje.FechaLlegada.HasValue)
+                            {
+                                col.Item().Text($"Llegada: {viaje.FechaLlegada:dd/MM/yyyy HH:mm}");
+                            }
+                        }
+                    });
+
+                    page.Footer()
+                        .AlignCenter()
+                        .Text("Gracias por elegir TurisGO")
+                        .Italic();
+                });
+            }).GeneratePdf();
+
+            return File(pdf, "application/pdf", $"Reservacion_{id}.pdf");
         }
         private bool ReservacioneExists(int id)
         {

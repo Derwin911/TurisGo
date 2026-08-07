@@ -3,36 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|c:\\users\\adeli\\onedrive\\documentos\\ultimo cuatri\\progra\\proyecto\\turisgo\\turisgo\\controllers\\cuentacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|solutionrelative:turisgo\\controllers\\cuentacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|c:\\users\\adeli\\onedrive\\documentos\\ultimo cuatri\\progra\\proyecto\\turisgo\\turisgo\\controllers\\usuarioscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|solutionrelative:turisgo\\controllers\\usuarioscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|c:\\users\\adeli\\onedrive\\documentos\\ultimo cuatri\\progra\\proyecto\\turisgo\\turisgo\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|solutionrelative:turisgo\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|c:\\users\\adeli\\onedrive\\documentos\\ultimo cuatri\\progra\\proyecto\\turisgo\\turisgo\\controllers\\viajescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|solutionrelative:turisgo\\controllers\\viajescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|c:\\users\\adeli\\onedrive\\documentos\\ultimo cuatri\\progra\\proyecto\\turisgo\\turisgo\\controllers\\reservacionescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|solutionrelative:turisgo\\controllers\\reservacionescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|c:\\users\\adeli\\onedrive\\documentos\\ultimo cuatri\\progra\\proyecto\\turisgo\\turisgo\\views\\reservaciones\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|solutionrelative:turisgo\\views\\reservaciones\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|c:\\users\\adeli\\onedrive\\documentos\\ultimo cuatri\\progra\\proyecto\\turisgo\\turisgo\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|solutionrelative:turisgo\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|c:\\users\\adeli\\onedrive\\documentos\\ultimo cuatri\\progra\\proyecto\\turisgo\\turisgo\\views\\reservaciones\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|solutionrelative:turisgo\\views\\reservaciones\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|c:\\users\\adeli\\onedrive\\documentos\\ultimo cuatri\\progra\\proyecto\\turisgo\\turisgo\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|solutionrelative:turisgo\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|c:\\users\\adeli\\onedrive\\documentos\\ultimo cuatri\\progra\\proyecto\\turisgo\\turisgo\\controllers\\reservacionescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|solutionrelative:turisgo\\controllers\\reservacionescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|c:\\users\\adeli\\onedrive\\documentos\\ultimo cuatri\\progra\\proyecto\\turisgo\\turisgo\\models\\viaje.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E243B039-56F8-4133-9A40-7484926CB709}|TurisGO\\TurisGO.csproj|solutionrelative:turisgo\\models\\viaje.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -47,101 +31,52 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "CuentaController.cs",
-              "DocumentMoniker": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Controllers\\CuentaController.cs",
-              "RelativeDocumentMoniker": "TurisGO\\Controllers\\CuentaController.cs",
-              "ToolTip": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Controllers\\CuentaController.cs",
-              "RelativeToolTip": "TurisGO\\Controllers\\CuentaController.cs",
-              "ViewState": "AgIAACcAAAAAAAAAAAAAAEIAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-07T09:08:19.214Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "UsuariosController.cs",
-              "DocumentMoniker": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Controllers\\UsuariosController.cs",
-              "RelativeDocumentMoniker": "TurisGO\\Controllers\\UsuariosController.cs",
-              "ToolTip": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Controllers\\UsuariosController.cs",
-              "RelativeToolTip": "TurisGO\\Controllers\\UsuariosController.cs",
-              "ViewState": "AgIAAHYAAAAAAAAAAAAQwJgAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-07T09:06:03.645Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Views\\Reservaciones\\Index.cshtml",
-              "RelativeDocumentMoniker": "TurisGO\\Views\\Reservaciones\\Index.cshtml",
-              "ToolTip": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Views\\Reservaciones\\Index.cshtml",
-              "RelativeToolTip": "TurisGO\\Views\\Reservaciones\\Index.cshtml",
-              "ViewState": "AgIAAB0AAAAAAAAAAAAowFsAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-07T08:24:11.926Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Views\\Reservaciones\\Create.cshtml",
-              "RelativeDocumentMoniker": "TurisGO\\Views\\Reservaciones\\Create.cshtml",
-              "ToolTip": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Views\\Reservaciones\\Create.cshtml",
-              "RelativeToolTip": "TurisGO\\Views\\Reservaciones\\Create.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-07T08:00:05.8Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "ViajesController.cs",
-              "DocumentMoniker": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Controllers\\ViajesController.cs",
-              "RelativeDocumentMoniker": "TurisGO\\Controllers\\ViajesController.cs",
-              "ToolTip": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Controllers\\ViajesController.cs",
-              "RelativeToolTip": "TurisGO\\Controllers\\ViajesController.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAQwDMAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-07T08:44:31.529Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ReservacionesController.cs",
-              "DocumentMoniker": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Controllers\\ReservacionesController.cs",
-              "RelativeDocumentMoniker": "TurisGO\\Controllers\\ReservacionesController.cs",
-              "ToolTip": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Controllers\\ReservacionesController.cs",
-              "RelativeToolTip": "TurisGO\\Controllers\\ReservacionesController.cs",
-              "ViewState": "AgIAAGcAAAAAAAAAAAAgwIoAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-07T07:52:04.688Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "TurisGO\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "TurisGO\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAFgAAAAAAAAAAAAowIQAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-07T07:43:36.157Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Program.cs",
               "RelativeDocumentMoniker": "TurisGO\\Program.cs",
               "ToolTip": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Program.cs",
               "RelativeToolTip": "TurisGO\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAA3AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-10T23:07:01.551Z"
+              "WhenOpened": "2026-07-10T23:07:01.551Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Views\\Reservaciones\\Index.cshtml",
+              "RelativeDocumentMoniker": "TurisGO\\Views\\Reservaciones\\Index.cshtml",
+              "ToolTip": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Views\\Reservaciones\\Index.cshtml",
+              "RelativeToolTip": "TurisGO\\Views\\Reservaciones\\Index.cshtml",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAAGMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-07T10:21:38.143Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ReservacionesController.cs",
+              "DocumentMoniker": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Controllers\\ReservacionesController.cs",
+              "RelativeDocumentMoniker": "TurisGO\\Controllers\\ReservacionesController.cs",
+              "ToolTip": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Controllers\\ReservacionesController.cs",
+              "RelativeToolTip": "TurisGO\\Controllers\\ReservacionesController.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAAAL8BAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:16:45.697Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Viaje.cs",
+              "DocumentMoniker": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Models\\Viaje.cs",
+              "RelativeDocumentMoniker": "TurisGO\\Models\\Viaje.cs",
+              "ToolTip": "C:\\Users\\adeli\\OneDrive\\Documentos\\Ultimo Cuatri\\progra\\Proyecto\\TurisGO\\TurisGO\\Models\\Viaje.cs",
+              "RelativeToolTip": "TurisGO\\Models\\Viaje.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T10:14:25.759Z"
             }
           ]
         }
