@@ -9,9 +9,10 @@ using Microsoft.EntityFrameworkCore;
 using TurisGO.Data;
 using TurisGO.Models;
 
+
 namespace TurisGO.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Administrador")]
     public class UsuariosController : Controller
     {
         private readonly TurisGoDbContext _context;
@@ -22,10 +23,24 @@ namespace TurisGO.Controllers
         }
 
         // GET: Usuarios
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string buscar)
         {
-            var turisGoDbContext = _context.Usuarios.Include(u => u.IdRolNavigation);
-            return View(await turisGoDbContext.ToListAsync());
+            var usuarios = _context.Usuarios
+                .Include(u => u.IdRolNavigation)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(buscar))
+            {
+                usuarios = usuarios.Where(u =>
+                    u.Nombre.Contains(buscar) ||
+                    u.Apellido.Contains(buscar) ||
+                    u.Cedula.Contains(buscar) ||
+                    u.Correo.Contains(buscar));
+            }
+
+            ViewBag.Buscar = buscar;
+
+            return View(await usuarios.ToListAsync());
         }
 
         // GET: Usuarios/Details/5
@@ -64,7 +79,14 @@ namespace TurisGO.Controllers
             try
             {
                 _context.Add(usuario);
+
                 await _context.SaveChangesAsync();
+
+                await CrearNotificacion(
+                    usuario.IdUsuario,
+                    "Su cuenta ha sido creada correctamente.");
+
+                TempData["Success"] = "Usuario registrado correctamente.";
 
                 return RedirectToAction(nameof(Index));
             }
@@ -121,6 +143,7 @@ namespace TurisGO.Controllers
                         throw;
                     }
                 }
+                TempData["Success"] = "Usuario actualizado correctamente.";
                 return RedirectToAction(nameof(Index));
             }
             ViewData["IdRol"] = new SelectList(_context.Roles, "IdRol", "Nombre", usuario.IdRol);
@@ -152,18 +175,43 @@ namespace TurisGO.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var usuario = await _context.Usuarios.FindAsync(id);
+
             if (usuario != null)
             {
+                // Eliminar primero las notificaciones del usuario
+                var notificaciones = _context.Notificaciones
+                    .Where(n => n.IdUsuario == id);
+
+                _context.Notificaciones.RemoveRange(notificaciones);
+
+                // Ahora eliminar el usuario
                 _context.Usuarios.Remove(usuario);
+
+                await _context.SaveChangesAsync();
+
+                TempData["Success"] = "Usuario eliminado correctamente.";
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
         private bool UsuarioExists(int id)
         {
             return _context.Usuarios.Any(e => e.IdUsuario == id);
+        }
+        private async Task CrearNotificacion(int idUsuario, string mensaje)
+        {
+            var notificacion = new Notificacione
+            {
+                IdUsuario = idUsuario,
+                Mensaje = mensaje,
+                Fecha = DateTime.Now,
+                Leida = false
+            };
+
+            _context.Notificaciones.Add(notificacion);
+
+            await _context.SaveChangesAsync();
         }
     }
 }

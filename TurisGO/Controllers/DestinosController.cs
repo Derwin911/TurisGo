@@ -11,7 +11,7 @@ using TurisGO.Models;
 
 namespace TurisGO.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Administrador,Empleado")]
     public class DestinosController : Controller
     {
         private readonly TurisGoDbContext _context;
@@ -20,9 +20,19 @@ namespace TurisGO.Controllers
             _context = context;
         }
         // GET: Destinos
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string buscar)
         {
-            return View(await _context.Destinos.ToListAsync());
+            var destinos = _context.Destinos.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(buscar))
+            {
+                destinos = destinos.Where(d =>
+                    d.Nombre.Contains(buscar));
+            }
+
+            ViewBag.Buscar = buscar;
+
+            return View(await destinos.ToListAsync());
         }
         // GET: Destinos/Details/5
         public async Task<IActionResult> Details(int? id)
@@ -55,6 +65,7 @@ namespace TurisGO.Controllers
             {
                 _context.Add(destino);
                 await _context.SaveChangesAsync();
+                TempData["Success"] = "Destino registrado correctamente.";
                 return RedirectToAction(nameof(Index));
             }
             return View(destino);
@@ -102,6 +113,7 @@ namespace TurisGO.Controllers
                         throw;
                     }
                 }
+                TempData["Success"] = "Destino actualizado correctamente.";
                 return RedirectToAction(nameof(Index));
             }
             return View(destino);
@@ -133,6 +145,7 @@ namespace TurisGO.Controllers
                 _context.Destinos.Remove(destino);
             }
             await _context.SaveChangesAsync();
+            TempData["Success"] = "Destino eliminado correctamente.";
             return RedirectToAction(nameof(Index));
         }
         private bool DestinoExists(int id)

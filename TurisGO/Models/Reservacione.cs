@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace TurisGO.Models;
 
@@ -31,10 +32,12 @@ public partial class Reservacione
     [Column(TypeName = "text")]
     public string? Observaciones { get; set; }
 
+    [ValidateNever]
     [ForeignKey("IdCliente")]
     [InverseProperty("Reservaciones")]
     public virtual Usuario IdClienteNavigation { get; set; } = null!;
 
+    [ValidateNever]
     [ForeignKey("IdDestino")]
     [InverseProperty("Reservaciones")]
     public virtual Destino IdDestinoNavigation { get; set; } = null!;

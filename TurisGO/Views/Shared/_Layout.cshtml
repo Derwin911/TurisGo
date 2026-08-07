@@ -28,17 +28,19 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav ms-auto">
-                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                <<ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           asp-controller="Home"
+                           asp-action="Index">
+                            <i class="bi bi-house"></i>
+                            Inicio
+                        </a>
+                    </li>
+
+                    @if (User.IsInRole("Administrador"))
                     {
-                        <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="Home"
-                               asp-action="Index">
-                                <i class="bi bi-house"></i>
-                                Inicio
-                            </a>
-                        </li>
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Usuarios"
@@ -47,6 +49,7 @@
                                 Usuarios
                             </a>
                         </li>
+
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Vehiculos"
@@ -55,6 +58,10 @@
                                 Vehículos
                             </a>
                         </li>
+                    }
+
+                    @if (User.IsInRole("Administrador") || User.IsInRole("Empleado"))
+                    {
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Destinos"
@@ -62,47 +69,87 @@
                                 <i class="bi bi-geo-alt-fill"></i>
                                 Destinos
                             </a>
+                        </li>
+
                         <li class="nav-item">
                             <a class="nav-link"
                                asp-controller="Reservaciones"
                                asp-action="Index">
-                                <i class="bi bi-calendar-check-fill"></i>
+                                <i class="bi bi-calendar-check"></i>
                                 Reservaciones
                             </a>
                         </li>
-                        </li>
+
                         <li class="nav-item">
-                            <span class="nav-link text-white">
-                                <i class="bi bi-person-circle"></i>
-                                @User.Identity.Name
-                            </span>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-warning"
-                               asp-controller="Cuenta"
-                               asp-action="Logout">
-                                <i class="bi bi-box-arrow-right"></i>
-                                Cerrar sesión
+                            <a class="nav-link"
+                               asp-controller="Viajes"
+                               asp-action="Index">
+                                <i class="bi bi-truck-front-fill"></i>
+                                Viajes
                             </a>
                         </li>
                     }
-                    else
+                    @if (User.IsInRole("Cliente"))
                     {
                         <li class="nav-item">
                             <a class="nav-link"
-                               asp-controller="Cuenta"
-                               asp-action="Login">
-                                <i class="bi bi-box-arrow-in-right"></i>
-                                Iniciar sesión
+                               asp-controller="Reservaciones"
+                               asp-action="Index">
+                                <i class="bi bi-calendar-check"></i>
+                                Mis Reservaciones
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Reservaciones"
+                               asp-action="Create">
+                                <i class="bi bi-plus-circle"></i>
+                                Nueva Reservación
                             </a>
                         </li>
                     }
+                    @if (User.IsInRole("Chofer"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Viajes"
+                               asp-action="Index">
+                                <i class="bi bi-truck-front-fill"></i>
+                                Mis Viajes
+                            </a>
+                        </li>
+                    }
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           asp-controller="Cuenta"
+                           asp-action="Logout">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Cerrar sesión
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
 
     <div class="container mt-4">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                @TempData["Success"]
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+        }
         @RenderBody()
     </div>
 

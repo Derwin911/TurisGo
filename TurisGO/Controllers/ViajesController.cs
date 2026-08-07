@@ -7,9 +7,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TurisGO.Data;
 using TurisGO.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TurisGO.Controllers
 {
+    [Authorize(Roles = "Administrador,Empleado,Chofer")]
     public class ViajesController : Controller
     {
         private readonly TurisGoDbContext _context;
@@ -20,10 +22,33 @@ namespace TurisGO.Controllers
         }
 
         // GET: Viajes
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string buscar)
         {
-            var turisGoDbContext = _context.Viajes.Include(v => v.IdChoferNavigation).Include(v => v.IdReservacionNavigation).Include(v => v.IdVehiculoNavigation);
-            return View(await turisGoDbContext.ToListAsync());
+            var viajes = _context.Viajes
+                .Include(v => v.IdChoferNavigation)
+                .Include(v => v.IdVehiculoNavigation)
+                .Include(v => v.IdReservacionNavigation)
+                .AsQueryable();
+
+            // Si es chofer, solo mostrar sus viajes
+            if (User.IsInRole("Chofer"))
+            {
+                int idUsuario = int.Parse(User.FindFirst("IdUsuario")!.Value);
+
+                viajes = viajes.Where(v => v.IdChofer == idUsuario);
+            }
+
+            if (!string.IsNullOrWhiteSpace(buscar))
+            {
+                viajes = viajes.Where(v =>
+                    v.IdChoferNavigation.Nombre.Contains(buscar) ||
+                    v.IdChoferNavigation.Apellido.Contains(buscar) ||
+                    v.IdVehiculoNavigation.Placa.Contains(buscar));
+            }
+
+            ViewBag.Buscar = buscar;
+
+            return View(await viajes.ToListAsync());
         }
 
         // GET: Viajes/Details/5
@@ -48,11 +73,31 @@ namespace TurisGO.Controllers
         }
 
         // GET: Viajes/Create
-        public IActionResult Create()
+        public IActionResult Create(int? idReservacion)
         {
-            ViewData["IdChofer"] = new SelectList(_context.Usuarios, "IdUsuario", "Nombre");
-            ViewData["IdReservacion"] = new SelectList(_context.Reservaciones, "IdReservacion", "IdReservacion");
-            ViewData["IdVehiculo"] = new SelectList(_context.Vehiculos, "IdVehiculo", "Placa");
+            ViewData["IdChofer"] = new SelectList(
+                _context.Usuarios
+                    .Where(u => u.IdRolNavigation.Nombre == "Chofer" && u.Activo == true)
+                    .Select(u => new
+                    {
+                        u.IdUsuario,
+                        NombreCompleto = u.Nombre + " " + u.Apellido
+                    }),
+                "IdUsuario",
+                "NombreCompleto");
+
+            ViewData["IdVehiculo"] = new SelectList(
+                _context.Vehiculos
+                    .Where(v => v.Estado == "Disponible"),
+                "IdVehiculo",
+                "Placa");
+
+            ViewData["IdReservacion"] = new SelectList(
+                _context.Reservaciones,
+                "IdReservacion",
+                "IdReservacion",
+                idReservacion);
+
             return View();
         }
 
@@ -65,13 +110,91 @@ namespace TurisGO.Controllers
         {
             if (ModelState.IsValid)
             {
-                _context.Add(viaje);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                // Verificar si la reservación ya tiene un viaje
+                bool existeViaje = await _context.Viajes
+                    .AnyAsync(v => v.IdReservacion == viaje.IdReservacion);
+
+                if (existeViaje)
+                {
+                    ModelState.AddModelError("", "Esta reservación ya tiene un viaje asignado.");
+                }
+                else
+                {
+                    // Verificar si el chofer ya tiene un viaje activo
+                bool choferOcupado = await _context.Viajes.AnyAsync(v =>
+                    v.IdChofer == viaje.IdChofer &&
+                    (v.Estado == "Programado" || v.Estado == "En Curso"));
+
+                if (choferOcupado)
+                {
+                    ModelState.AddModelError("", "El chofer seleccionado ya tiene un viaje activo.");
+
+                        ViewData["IdChofer"] = new SelectList(
+                            _context.Usuarios
+                                .Where(u => u.IdRolNavigation.Nombre == "Chofer" && u.Activo == true)
+                                .Select(u => new
+                                {
+                                    u.IdUsuario,
+                                    NombreCompleto = u.Nombre + " " + u.Apellido
+                                }),
+                            "IdUsuario",
+                            "NombreCompleto",
+                            viaje.IdChofer);
+                        ViewData["IdVehiculo"] = new SelectList(
+                        _context.Vehiculos.Where(v => v.Estado == "Disponible"),
+                        "IdVehiculo",
+                        "Placa",
+                        viaje.IdVehiculo);
+
+                    ViewData["IdReservacion"] = new SelectList(
+                        _context.Reservaciones,
+                        "IdReservacion",
+                        "IdReservacion",
+                        viaje.IdReservacion);
+
+                    return View(viaje);
+                }
+                    _context.Add(viaje);
+
+                    var reservacion = await _context.Reservaciones.FindAsync(viaje.IdReservacion);
+                    var vehiculo = await _context.Vehiculos.FindAsync(viaje.IdVehiculo);
+
+                    if (vehiculo != null)
+                    {
+                        vehiculo.Estado = "Reservado";
+                    }
+
+                    if (reservacion != null)
+                    {
+                        reservacion.Estado = "Confirmada";
+                    }
+
+                    await _context.SaveChangesAsync();
+                    TempData["Success"] = "Viaje creado correctamente.";
+                    return RedirectToAction(nameof(Index));
+                }
             }
-            ViewData["IdChofer"] = new SelectList(_context.Usuarios, "IdUsuario", "Nombre", viaje.IdChofer);
+
+            ViewData["IdChofer"] = new SelectList(
+                _context.Usuarios
+                    .Where(u => u.IdRolNavigation.Nombre == "Chofer" && u.Activo == true)
+                    .Select(u => new
+                    {
+                        u.IdUsuario,
+                        NombreCompleto = u.Nombre + " " + u.Apellido
+                    }),
+                "IdUsuario",
+                "NombreCompleto",
+                viaje.IdChofer);
+
+            ViewData["IdVehiculo"] = new SelectList(
+                _context.Vehiculos
+                    .Where(v => v.Estado == "Disponible"),
+                "IdVehiculo",
+                "Placa",
+                viaje.IdVehiculo);
             ViewData["IdReservacion"] = new SelectList(_context.Reservaciones, "IdReservacion", "IdReservacion", viaje.IdReservacion);
-            ViewData["IdVehiculo"] = new SelectList(_context.Vehiculos, "IdVehiculo", "Placa", viaje.IdVehiculo);
+
             return View(viaje);
         }
 
@@ -84,13 +207,28 @@ namespace TurisGO.Controllers
             }
 
             var viaje = await _context.Viajes.FindAsync(id);
+
             if (viaje == null)
             {
                 return NotFound();
             }
-            ViewData["IdChofer"] = new SelectList(_context.Usuarios, "IdUsuario", "Nombre", viaje.IdChofer);
+
+            ViewData["IdChofer"] = new SelectList(
+                _context.Usuarios
+                    .Where(u => u.IdRolNavigation.Nombre == "Chofer" && u.Activo == true)
+                    .Select(u => new
+                    {
+                        u.IdUsuario,
+                        NombreCompleto = u.Nombre + " " + u.Apellido
+                    }),
+                "IdUsuario",
+                "NombreCompleto",
+                viaje.IdChofer);
+
             ViewData["IdReservacion"] = new SelectList(_context.Reservaciones, "IdReservacion", "IdReservacion", viaje.IdReservacion);
+
             ViewData["IdVehiculo"] = new SelectList(_context.Vehiculos, "IdVehiculo", "Placa", viaje.IdVehiculo);
+
             return View(viaje);
         }
 
@@ -101,6 +239,7 @@ namespace TurisGO.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("IdViaje,IdReservacion,IdVehiculo,IdChofer,FechaSalida,FechaLlegada,Estado")] Viaje viaje)
         {
+
             if (id != viaje.IdViaje)
             {
                 return NotFound();
@@ -110,8 +249,58 @@ namespace TurisGO.Controllers
             {
                 try
                 {
+                    // Verificar si el chofer ya tiene otro viaje activo
+                    bool choferOcupado = await _context.Viajes.AnyAsync(v =>
+                        v.IdChofer == viaje.IdChofer &&
+                        v.IdViaje != viaje.IdViaje &&
+                        (v.Estado == "Programado" || v.Estado == "En Curso"));
+
+                    if (choferOcupado)
+                    {
+                        ModelState.AddModelError("", "El chofer seleccionado ya tiene un viaje activo.");
+
+                        ViewData["IdChofer"] = new SelectList(
+                            _context.Usuarios
+                                .Where(u => u.IdRolNavigation.Nombre == "Chofer" && u.Activo == true)
+                                .Select(u => new
+                                {
+                                    u.IdUsuario,
+                                    NombreCompleto = u.Nombre + " " + u.Apellido
+                                }),
+                            "IdUsuario",
+                            "NombreCompleto",
+                            viaje.IdChofer);
+
+                        ViewData["IdVehiculo"] = new SelectList(
+                            _context.Vehiculos.Where(v => v.Estado == "Disponible"),
+                            "IdVehiculo",
+                            "Placa",
+                            viaje.IdVehiculo);
+
+                        ViewData["IdReservacion"] = new SelectList(
+                            _context.Reservaciones,
+                            "IdReservacion",
+                            "IdReservacion",
+                            viaje.IdReservacion);
+
+                        return View(viaje);
+                    }
+
                     _context.Update(viaje);
+
+                    if (viaje.Estado == "Finalizado")
+                    {
+                        var vehiculo = await _context.Vehiculos.FindAsync(viaje.IdVehiculo);
+
+                        if (vehiculo != null)
+                        {
+                            vehiculo.Estado = "Disponible";
+                        }
+                    }
+
                     await _context.SaveChangesAsync();
+
+                    TempData["Success"] = "Viaje actualizado correctamente.";
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -119,18 +308,37 @@ namespace TurisGO.Controllers
                     {
                         return NotFound();
                     }
-                    else
-                    {
-                        throw;
-                    }
+
+                    throw;
                 }
+
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdChofer"] = new SelectList(_context.Usuarios, "IdUsuario", "Nombre", viaje.IdChofer);
-            ViewData["IdReservacion"] = new SelectList(_context.Reservaciones, "IdReservacion", "IdReservacion", viaje.IdReservacion);
+
+            ViewData["IdChofer"] = new SelectList(
+                _context.Usuarios
+                    .Where(u => u.IdRolNavigation.Nombre == "Chofer" && u.Activo == true)
+                    .Select(u => new
+                    {
+                        u.IdUsuario,
+                        NombreCompleto = u.Nombre + " " + u.Apellido
+                    }),
+                "IdUsuario",
+                "NombreCompleto",
+                viaje.IdChofer);
+
+            ViewData["IdVehiculo"] = new SelectList(
+                _context.Vehiculos
+                    .Where(v => v.Estado == "Disponible"),
+                "IdVehiculo",
+                "Placa",
+                viaje.IdVehiculo);
+
             ViewData["IdVehiculo"] = new SelectList(_context.Vehiculos, "IdVehiculo", "Placa", viaje.IdVehiculo);
+
             return View(viaje);
         }
+
 
         // GET: Viajes/Delete/5
         public async Task<IActionResult> Delete(int? id)
@@ -165,6 +373,7 @@ namespace TurisGO.Controllers
             }
 
             await _context.SaveChangesAsync();
+            TempData["Success"] = "Viaje eliminado correctamente.";
             return RedirectToAction(nameof(Index));
         }
 

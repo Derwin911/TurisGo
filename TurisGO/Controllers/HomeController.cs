@@ -23,16 +23,34 @@ namespace TurisGO.Controllers
 
         public IActionResult Index()
         {
-            DashboardViewModel dashboard = new DashboardViewModel
-            {
-                TotalUsuarios = _context.Usuarios.Count(),
-                TotalVehiculos = _context.Vehiculos.Count(),
-                TotalDestinos = _context.Destinos.Count(),
-                TotalReservaciones = _context.Reservaciones.Count(),
-                TotalViajes = _context.Viajes.Count()
-            };
+            DashboardViewModel vm = new DashboardViewModel();
 
-            return View(dashboard);
+            vm.TotalUsuarios = _context.Usuarios.Count();
+
+            vm.TotalVehiculos = _context.Vehiculos.Count();
+
+            vm.TotalDestinos = _context.Destinos.Count();
+
+            vm.TotalReservaciones = _context.Reservaciones.Count();
+
+            vm.TotalViajes = _context.Viajes.Count();
+
+            vm.ReservacionesPendientes = _context.Reservaciones
+                .Count(r => r.Estado == "Pendiente");
+
+            vm.ReservacionesConfirmadas = _context.Reservaciones
+                .Count(r => r.Estado == "Confirmada");
+
+            vm.ReservacionesCanceladas = _context.Reservaciones
+                .Count(r => r.Estado == "Cancelada");
+
+            vm.VehiculosDisponibles = _context.Vehiculos
+                .Count(v => v.Estado == "Disponible");
+
+            vm.ViajesActivos = _context.Viajes
+                .Count(v => v.Estado == "Programado" || v.Estado == "En Curso");
+
+            return View(vm);
         }
 
         public IActionResult Privacy()

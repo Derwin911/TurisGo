@@ -7,9 +7,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TurisGO.Data;
 using TurisGO.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace TurisGO.Controllers
 {
+    [Authorize(Roles = "Administrador,Empleado,Cliente")]
     public class ReservacionesController : Controller
     {
         private readonly TurisGoDbContext _context;
@@ -20,10 +22,32 @@ namespace TurisGO.Controllers
         }
 
         // GET: Reservaciones
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string buscar)
         {
-            var turisGoDbContext = _context.Reservaciones.Include(r => r.IdClienteNavigation).Include(r => r.IdDestinoNavigation);
-            return View(await turisGoDbContext.ToListAsync());
+            var reservaciones = _context.Reservaciones
+                .Include(r => r.IdClienteNavigation)
+                .Include(r => r.IdDestinoNavigation)
+                .AsQueryable();
+
+            // Si es cliente, solo mostrar sus reservaciones
+            if (User.IsInRole("Cliente"))
+            {
+                int idUsuario = int.Parse(User.FindFirst("IdUsuario")!.Value);
+
+                reservaciones = reservaciones.Where(r => r.IdCliente == idUsuario);
+            }
+
+            if (!string.IsNullOrWhiteSpace(buscar))
+            {
+                reservaciones = reservaciones.Where(r =>
+                    r.IdClienteNavigation.Nombre.Contains(buscar) ||
+                    r.IdClienteNavigation.Apellido.Contains(buscar) ||
+                    r.IdDestinoNavigation.Nombre.Contains(buscar));
+            }
+
+            ViewBag.Buscar = buscar;
+
+            return View(await reservaciones.ToListAsync());
         }
 
         // GET: Reservaciones/Details/5
@@ -49,8 +73,20 @@ namespace TurisGO.Controllers
         // GET: Reservaciones/Create
         public IActionResult Create()
         {
-            ViewData["IdCliente"] = new SelectList(_context.Usuarios, "IdUsuario", "Nombre");
-            ViewData["IdDestino"] = new SelectList(_context.Destinos, "IdDestino", "Nombre");
+            // Solo Administrador y Empleado pueden escoger el cliente
+            if (!User.IsInRole("Cliente"))
+            {
+                ViewData["IdCliente"] = new SelectList(
+                    _context.Usuarios.Where(u => u.IdRolNavigation.Nombre == "Cliente"),
+                    "IdUsuario",
+                    "Nombre");
+            }
+
+            ViewData["IdDestino"] = new SelectList(
+                _context.Destinos,
+                "IdDestino",
+                "Nombre");
+
             return View();
         }
 
@@ -59,16 +95,46 @@ namespace TurisGO.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdReservacion,IdCliente,IdDestino,FechaReserva,FechaViaje,CantidadPasajeros,Estado,Observaciones")] Reservacione reservacione)
+        public async Task<IActionResult> Create(
+    [Bind("IdReservacion,IdCliente,IdDestino,FechaReserva,FechaViaje,CantidadPasajeros,Estado,Observaciones")]
+    Reservacione reservacione)
         {
+            // Si el usuario es Cliente, asignar automáticamente su Id
+            if (User.IsInRole("Cliente"))
+            {
+                reservacione.IdCliente = int.Parse(User.FindFirst("IdUsuario")!.Value);
+
+                // Como el IdCliente no viene del formulario, quitamos su validación
+                ModelState.Remove("IdCliente");
+            }
+
             if (ModelState.IsValid)
             {
-                _context.Add(reservacione);
+                _context.Reservaciones.Add(reservacione);
+
                 await _context.SaveChangesAsync();
+
+                TempData["Success"] = "Reservación creada correctamente.";
+
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["IdCliente"] = new SelectList(_context.Usuarios, "IdUsuario", "Nombre", reservacione.IdCliente);
-            ViewData["IdDestino"] = new SelectList(_context.Destinos, "IdDestino", "Nombre", reservacione.IdDestino);
+
+            // Si hay errores, volver a cargar los combos
+            if (!User.IsInRole("Cliente"))
+            {
+                ViewData["IdCliente"] = new SelectList(
+                    _context.Usuarios.Where(u => u.IdRolNavigation.Nombre == "Cliente"),
+                    "IdUsuario",
+                    "Nombre",
+                    reservacione.IdCliente);
+            }
+
+            ViewData["IdDestino"] = new SelectList(
+                _context.Destinos,
+                "IdDestino",
+                "Nombre",
+                reservacione.IdDestino);
+
             return View(reservacione);
         }
 
@@ -79,33 +145,104 @@ namespace TurisGO.Controllers
             {
                 return NotFound();
             }
+
             var reservacione = await _context.Reservaciones.FindAsync(id);
+
             if (reservacione == null)
             {
                 return NotFound();
             }
-            ViewData["IdCliente"] = new SelectList(_context.Usuarios, "IdUsuario", "Nombre", reservacione.IdCliente);
-            ViewData["IdDestino"] = new SelectList(_context.Destinos, "IdDestino", "Nombre", reservacione.IdDestino);
+
+            // Si es cliente, validar que la reservación le pertenezca
+            if (User.IsInRole("Cliente"))
+            {
+                int idUsuario = int.Parse(User.FindFirst("IdUsuario")!.Value);
+
+                if (reservacione.IdCliente != idUsuario)
+                {
+                    return RedirectToAction("AccesoDenegado", "Error");
+                }
+
+                // Solo puede editar si está pendiente o en revisión
+                if (reservacione.Estado != "Pendiente" &&
+                    reservacione.Estado != "En Revision")
+                {
+                    TempData["Error"] = "Esta reservación ya no puede modificarse.";
+
+                    return RedirectToAction(nameof(Index));
+                }
+            }
+
+            ViewData["IdCliente"] = new SelectList(
+                _context.Usuarios,
+                "IdUsuario",
+                "Nombre",
+                reservacione.IdCliente);
+
+            ViewData["IdDestino"] = new SelectList(
+                _context.Destinos,
+                "IdDestino",
+                "Nombre",
+                reservacione.IdDestino);
+
             return View(reservacione);
         }
 
-        // POST: Reservaciones/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // POST: Reservaciones/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdReservacion,IdCliente,IdDestino,FechaReserva,FechaViaje,CantidadPasajeros,Estado,Observaciones")] Reservacione reservacione)
+        public async Task<IActionResult> Edit(
+            int id,
+            [Bind("IdReservacion,IdCliente,IdDestino,FechaReserva,FechaViaje,CantidadPasajeros,Estado,Observaciones")] Reservacione reservacione)
         {
             if (id != reservacione.IdReservacion)
             {
                 return NotFound();
             }
+
+            // Validaciones para clientes
+            if (User.IsInRole("Cliente"))
+            {
+                int idUsuario = int.Parse(User.FindFirst("IdUsuario")!.Value);
+
+                var reservaActual = await _context.Reservaciones
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(r => r.IdReservacion == reservacione.IdReservacion);
+
+                if (reservaActual == null)
+                {
+                    return NotFound();
+                }
+
+                if (reservaActual.IdCliente != idUsuario)
+                {
+                    return RedirectToAction("AccesoDenegado", "Error");
+                }
+
+                if (reservaActual.Estado != "Pendiente" &&
+                    reservaActual.Estado != "En Revision")
+                {
+                    TempData["Error"] = "Esta reservación ya no puede modificarse.";
+
+                    return RedirectToAction(nameof(Index));
+                }
+
+                // Evitar que el cliente cambie el propietario de la reservación
+                reservacione.IdCliente = idUsuario;
+            }
+
             if (ModelState.IsValid)
             {
                 try
                 {
                     _context.Update(reservacione);
                     await _context.SaveChangesAsync();
+
+                    TempData["Success"] = "Reservación actualizada correctamente.";
+
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -113,15 +250,23 @@ namespace TurisGO.Controllers
                     {
                         return NotFound();
                     }
-                    else
-                    {
-                        throw;
-                    }
+
+                    throw;
                 }
-                return RedirectToAction(nameof(Index));
             }
-            ViewData["IdCliente"] = new SelectList(_context.Usuarios, "IdUsuario", "Nombre", reservacione.IdCliente);
-            ViewData["IdDestino"] = new SelectList(_context.Destinos, "IdDestino", "Nombre", reservacione.IdDestino);
+
+            ViewData["IdCliente"] = new SelectList(
+                _context.Usuarios,
+                "IdUsuario",
+                "Nombre",
+                reservacione.IdCliente);
+
+            ViewData["IdDestino"] = new SelectList(
+                _context.Destinos,
+                "IdDestino",
+                "Nombre",
+                reservacione.IdDestino);
+
             return View(reservacione);
         }
 
@@ -137,9 +282,30 @@ namespace TurisGO.Controllers
                 .Include(r => r.IdClienteNavigation)
                 .Include(r => r.IdDestinoNavigation)
                 .FirstOrDefaultAsync(m => m.IdReservacion == id);
+
             if (reservacione == null)
             {
                 return NotFound();
+            }
+
+            // Si es Cliente, validar que la reservación sea suya
+            if (User.IsInRole("Cliente"))
+            {
+                int idUsuario = int.Parse(User.FindFirst("IdUsuario")!.Value);
+
+                if (reservacione.IdCliente != idUsuario)
+                {
+                    return RedirectToAction("AccesoDenegado", "Error");
+                }
+
+                // Solo puede eliminar si está Pendiente o En Revision
+                if (reservacione.Estado != "Pendiente" &&
+                    reservacione.Estado != "En Revision")
+                {
+                    TempData["Error"] = "Esta reservación ya no puede eliminarse.";
+
+                    return RedirectToAction(nameof(Index));
+                }
             }
 
             return View(reservacione);
@@ -151,15 +317,40 @@ namespace TurisGO.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var reservacione = await _context.Reservaciones.FindAsync(id);
-            if (reservacione != null)
+
+            if (reservacione == null)
             {
-                _context.Reservaciones.Remove(reservacione);
+                return NotFound();
             }
 
+            if (User.IsInRole("Cliente"))
+            {
+                int idUsuario = int.Parse(User.FindFirst("IdUsuario")!.Value);
+
+                // Verificar que sea el dueño
+                if (reservacione.IdCliente != idUsuario)
+                {
+                    return RedirectToAction("AccesoDenegado", "Error");
+                }
+
+                // Solo puede eliminar si está Pendiente o En Revision
+                if (reservacione.Estado != "Pendiente" &&
+                    reservacione.Estado != "En Revision")
+                {
+                    TempData["Error"] = "Esta reservación ya no puede eliminarse.";
+
+                    return RedirectToAction(nameof(Index));
+                }
+            }
+
+            _context.Reservaciones.Remove(reservacione);
+
             await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Reservación eliminada correctamente.";
+
             return RedirectToAction(nameof(Index));
         }
-
         private bool ReservacioneExists(int id)
         {
             return _context.Reservaciones.Any(e => e.IdReservacion == id);

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.EntityFrameworkCore;
 
 namespace TurisGO.Models;
@@ -23,7 +24,6 @@ public partial class Mantenimiento
     [Precision(10, 2)]
     public decimal? Costo { get; set; }
 
-    [ForeignKey("IdVehiculo")]
-    [InverseProperty("Mantenimientos")]
-    public virtual Vehiculo IdVehiculoNavigation { get; set; } = null!;
+    [ValidateNever]
+    public virtual Vehiculo IdVehiculoNavigation { get; set; }
 }

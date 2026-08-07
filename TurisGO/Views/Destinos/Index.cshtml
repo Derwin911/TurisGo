@@ -4,13 +4,44 @@
     ViewData["Title"] = "Gestión de Destinos";
 }
 
+<form method="get" class="row mb-3">
+
+    <div class="col-md-10">
+
+        <input type="text"
+               name="buscar"
+               value="@ViewBag.Buscar"
+               class="form-control"
+               placeholder="🔍 Buscar destino..." />
+
+    </div>
+
+    <div class="col-md-2">
+
+        <button class="btn btn-primary w-100">
+
+            Buscar
+
+        </button>
+
+    </div>
+
+</form>
+
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2>📍 Gestión de Destinos</h2>
 
-        <a asp-action="Create" class="btn btn-success">
-            <i class="bi bi-plus-circle"></i> Nuevo Destino
-        </a>
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-action="Create" class="btn btn-success">
+
+                <i class="bi bi-plus-circle"></i>
+
+                Nuevo Destino
+
+            </a>
+        }
     </div>
 
     <table class="table table-striped table-hover table-bordered">
@@ -33,21 +64,34 @@
                     <td>@item.Descripcion</td>
                     <td>₡ @item.PrecioBase</td>
                     <td>
-                        <a asp-action="Edit"
-                           asp-route-id="@item.IdDestino"
-                           class="btn btn-warning btn-sm">
-                            Editar
-                        </a>
+
                         <a asp-action="Details"
                            asp-route-id="@item.IdDestino"
-                           class="btn btn-info btn-sm text-white">
-                            Detalles
+                           class="btn btn-info btn-sm">
+
+                            <i class="bi bi-eye"></i>
+
                         </a>
-                        <a asp-action="Delete"
-                           asp-route-id="@item.IdDestino"
-                           class="btn btn-danger btn-sm">
-                            Eliminar
-                        </a>
+
+                            @if (User.IsInRole("Administrador"))
+                            {
+                            <a asp-action="Edit"
+                               asp-route-id="@item.IdDestino"
+                               class="btn btn-warning btn-sm">
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.IdDestino"
+                               class="btn btn-danger btn-sm">
+
+                                <i class="bi bi-trash"></i>
+
+                            </a>
+                            }
+
                     </td>
                 </tr>
             }

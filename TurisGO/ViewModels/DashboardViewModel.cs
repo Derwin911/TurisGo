@@ -11,5 +11,15 @@
         public int TotalReservaciones { get; set; }
 
         public int TotalViajes { get; set; }
+
+        public int ReservacionesPendientes { get; set; }
+
+        public int ReservacionesConfirmadas { get; set; }
+
+        public int ReservacionesCanceladas { get; set; }
+
+        public int VehiculosDisponibles { get; set; }
+
+        public int ViajesActivos { get; set; }
     }
 }

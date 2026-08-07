@@ -11,7 +11,7 @@ using TurisGO.Models;
 
 namespace TurisGO.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Administrador")]
     public class VehiculosController : Controller
     {
         private readonly TurisGoDbContext _context;
@@ -22,9 +22,21 @@ namespace TurisGO.Controllers
         }
 
         // GET: Vehiculos
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string buscar)
         {
-            return View(await _context.Vehiculos.ToListAsync());
+            var vehiculos = _context.Vehiculos.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(buscar))
+            {
+                vehiculos = vehiculos.Where(v =>
+                    v.Placa.Contains(buscar) ||
+                    v.Marca.Contains(buscar) ||
+                    v.Modelo.Contains(buscar));
+            }
+
+            ViewBag.Buscar = buscar;
+
+            return View(await vehiculos.ToListAsync());
         }
 
         // GET: Vehiculos/Details/5
@@ -62,6 +74,7 @@ namespace TurisGO.Controllers
             {
                 _context.Add(vehiculo);
                 await _context.SaveChangesAsync();
+                TempData["Success"] = "Vehículo registrado correctamente.";
                 return RedirectToAction(nameof(Index));
             }
             return View(vehiculo);
@@ -113,6 +126,7 @@ namespace TurisGO.Controllers
                         throw;
                     }
                 }
+                TempData["Success"] = "Vehículo actualizado correctamente.";
                 return RedirectToAction(nameof(Index));
             }
             return View(vehiculo);
@@ -148,6 +162,7 @@ namespace TurisGO.Controllers
             }
 
             await _context.SaveChangesAsync();
+            TempData["Success"] = "Vehículo eliminado correctamente.";
             return RedirectToAction(nameof(Index));
         }
 

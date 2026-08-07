@@ -13,15 +13,19 @@
             <form asp-action="Create" method="post">
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
                 <div class="row">
+                    <@if (!User.IsInRole("Cliente"))
+                    {
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Cliente</label>
+
                         <select asp-for="IdCliente"
                                 class="form-select"
                                 asp-items="ViewBag.IdCliente">
                         </select>
-                        <span asp-validation-for="IdCliente" class="text-danger"></span>
 
+                        <span asp-validation-for="IdCliente" class="text-danger"></span>
                     </div>
+                    }
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Destino</label>
                         <select asp-for="IdDestino"

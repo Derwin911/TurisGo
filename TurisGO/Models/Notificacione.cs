@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.EntityFrameworkCore;
 
 namespace TurisGO.Models;
@@ -23,6 +24,7 @@ public partial class Notificacione
 
     public bool? Leida { get; set; }
 
+    [ValidateNever]
     [ForeignKey("IdUsuario")]
     [InverseProperty("Notificaciones")]
     public virtual Usuario IdUsuarioNavigation { get; set; } = null!;
