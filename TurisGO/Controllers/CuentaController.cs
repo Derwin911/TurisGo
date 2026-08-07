@@ -31,9 +31,9 @@ namespace TurisGO.Controllers
                 .Include(u => u.IdRolNavigation)
                 .FirstOrDefaultAsync(u =>
                     u.Correo == modelo.Correo &&
-                    u.Password == modelo.Password &&
                     u.Activo == true);
-            if (usuario == null)
+            if (usuario == null ||
+                !BCrypt.Net.BCrypt.Verify(modelo.Password, usuario.Password))
             {
                 ModelState.AddModelError("", "Correo o contraseña incorrectos.");
                 return View(modelo);

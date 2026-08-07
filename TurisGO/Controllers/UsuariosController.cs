@@ -78,6 +78,9 @@ namespace TurisGO.Controllers
         {
             try
             {
+                // Cifrar la contraseña
+                usuario.Password = BCrypt.Net.BCrypt.HashPassword(usuario.Password);
+
                 _context.Add(usuario);
 
                 await _context.SaveChangesAsync();
@@ -129,7 +132,23 @@ namespace TurisGO.Controllers
             {
                 try
                 {
+                    var usuarioActual = await _context.Usuarios
+                        .AsNoTracking()
+                        .FirstOrDefaultAsync(u => u.IdUsuario == usuario.IdUsuario);
+
+                    if (usuarioActual == null)
+                    {
+                        return NotFound();
+                    }
+
+                    // Si cambió la contraseña, volver a cifrarla
+                    if (usuario.Password != usuarioActual.Password)
+                    {
+                        usuario.Password = BCrypt.Net.BCrypt.HashPassword(usuario.Password);
+                    }
+
                     _context.Update(usuario);
+
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
